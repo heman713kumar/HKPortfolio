@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hemant Kumar - Professional Portfolio | Consulting</title>
+    
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="MSc Business Management graduate and consulting professional combining analytical rigor with empathy. Explore my CV, cover letter, and personal statement.">
+    <meta name="keywords" content="Hemant Kumar, Consulting, Business Management, Professional Portfolio, Strategy, Analyst">
+    <meta name="author" content="Hemant Kumar">
+
+    <!-- Open Graph / LinkedIn -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Hemant Kumar - Professional Portfolio">
+    <meta property="og:description" content="Consulting professional with expertise in first-principles thinking and stakeholder management.">
+    <meta property="og:image" content="./images/profile-photo.jpg">
+    <meta property="og:url" content="">
+
+    <!-- Favicon (Generated "HK" SVG) -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 fill=%22black%22/><text y=%2265%22 x=%2250%22 font-family=%22Times New Roman%22 font-weight=%22bold%22 font-size=%2250%22 fill=%22white%22 text-anchor=%22middle%22>HK</text></svg>">
+
+    <style>
+        /* === RESET & VARIABLES === */
+        :root {
+            --color-black: #000000;
+            --color-white: #FFFFFF;
+            --color-light-gray: #F8F9FA; /* Gradient Top */
+            --color-medium-gray: #E5E5E5;
+            --color-dark-gray: #666666;
+            --color-accent: #F5F5F5;
+            
+            --font-stack: "Times New Roman", Times, serif;
+            
+            --max-width: 1200px;
+            
+            --shadow-subtle: 0 2px 8px rgba(0,0,0,0.08);
+            --shadow-hover: 0 12px 24px rgba(0,0,0,0.12);
+            
+            --transition-fast: all 0.3s ease;
+            --transition-smooth: all 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-stack);
+            background: linear-gradient(to bottom, var(--color-light-gray) 0%, var(--color-white) 100%);
+            color: var(--color-black);
+            line-height: 1.7;
+            -webkit-font-smoothing: antialiased;
+            min-height: 100vh;
+        }
+
+        a { text-decoration: none; color: inherit; transition: var(--transition-fast); }
+        ul { list-style: none; }
+        img { max-width: 100%; display: block; }
+
+        /* === TYPOGRAPHY === */
+        h1, h2, h3, h4, .logo {
+            font-weight: 700;
+            letter-spacing: -0.3px;
+            color: var(--color-black);
+        }
+
+        h1 { font-size: 36px; margin-bottom: 12px; }
+        h2 { font-size: 28px; margin-bottom: 20px; }
+        h3 { font-size: 22px; margin-bottom: 12px; }
+        p { font-size: 18px; color: var(--color-dark-gray); margin-bottom: 20px; }
+        
+        @media (min-width: 768px) {
+            h1 { font-size: 52px; }
+            h2 { font-size: 36px; }
+        }
+
+        /* === LAYOUT UTILITIES === */
+        .container {
+            width: 100%;
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        @media (min-width: 1024px) {
+            .container { padding: 0 80px; }
+        }
+
+        section {
+            padding: 60px 0;
+            position: relative;
+        }
+
+        @media (min-width: 1024px) {
+            section { padding: 100px 0; }
+        }
+
+        /* === ANIMATIONS === */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: var(--transition-smooth);
+            will-change: opacity, transform;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .delay-100 { transition-delay: 0.1s; }
+        .delay-200 { transition-delay: 0.2s; }
+        .delay-300 { transition-delay: 0.3s; }
+
+        @media (prefers-reduced-motion: reduce) {
+            .reveal { opacity: 1; transform: none; transition: none; }
+        }
+
+        /* === BUTTONS === */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition-fast);
+            width: 100%;
+            margin-bottom: 10px;
+            font-family: var(--font-stack);
+        }
+
+        .btn-primary {
+            background-color: var(--color-black);
+            color: var(--color-white);
+            border: 2px solid var(--color-black);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .btn-primary:hover {
+            transform: scale(1.02);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+        }
+
+        .btn-primary:active {
+            transform: scale(0.98);
+        }
+
+        .btn-secondary {
+            background-color: var(--color-white);
+            color: var(--color-black);
+            border: 2px solid var(--color-medium-gray);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--color-black);
+            background-color: var(--color-black);
+            color: var(--color-white);
+        }
+
+        .btn:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* === HERO SECTION === */
+        .hero {
+            text-align: center;
+            padding-top: 80px; 
+            min-height: 90vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .profile-img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin: 0 auto 30px;
+            background-color: var(--color-medium-gray);
+            border: 1px solid var(--color-medium-gray);
+            box-shadow: var(--shadow-subtle);
+        }
+
+        @media (min-width: 1024px) {
+            .profile-img { width: 200px; height: 200px; }
+        }
+
+        .tagline {
+            font-size: 20px;
+            font-weight: 500;
+            color: var(--color-dark-gray);
+            margin-bottom: 30px;
+            font-style: italic;
+        }
+
+        .bio {
+            max-width: 760px;
+            margin: 0 auto 40px;
+            color: var(--color-black);
+            font-size: 19px;
+            line-height: 1.8;
+        }
+
+        .contact-links {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 24px;
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .contact-link {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .contact-link svg {
+            width: 18px;
+            height: 18px;
+        }
+
+        .contact-link:hover {
+            text-decoration: underline;
+            color: var(--color-black);
+        }
+
+        /* === DOCUMENTS SECTION === */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        @media (min-width: 768px) {
+            .cards-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (min-width: 1024px) {
+            .cards-grid { grid-template-columns: repeat(3, 1fr); }
+        }
+
+        .card {
+            background: var(--color-white);
+            border: 1px solid var(--color-medium-gray);
+            border-radius: 8px;
+            padding: 40px 30px;
+            box-shadow: var(--shadow-subtle);
+            transition: var(--transition-fast);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-hover);
+            border-color: var(--color-light-gray);
+        }
+
+        .card-icon {
+            width: 54px;
+            height: 54px;
+            margin-bottom: 24px;
+            transition: var(--transition-fast);
+        }
+        
+        .card:hover .card-icon {
+            transform: scale(1.1);
+        }
+
+        .card-icon svg {
+            width: 100%;
+            height: 100%;
+            fill: var(--color-black);
+        }
+
+        .card-actions {
+            margin-top: auto;
+            width: 100%;
+            padding-top: 20px;
+        }
+
+        /* === CONTACT FORM === */
+        .form-wrapper {
+            max-width: 600px;
+            margin: 0 auto;
+            background: var(--color-white);
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: var(--shadow-subtle);
+            border: 1px solid var(--color-medium-gray);
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            font-size: 15px;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 14px 16px;
+            border: 1px solid var(--color-medium-gray);
+            border-radius: 6px;
+            font-family: inherit;
+            font-size: 16px;
+            transition: var(--transition-fast);
+            outline: none;
+            -webkit-appearance: none;
+            background-color: #FAFAFA;
+        }
+
+        input:focus, textarea:focus {
+            border-color: var(--color-black);
+            background-color: var(--color-white);
+            box-shadow: 0 0 0 2px rgba(0,0,0,0.05);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 140px;
+        }
+
+        .form-status {
+            margin-top: 16px;
+            padding: 12px;
+            border-radius: 8px;
+            display: none;
+            font-size: 15px;
+            text-align: center;
+        }
+
+        .status-success {
+            background-color: #F0FFF4;
+            color: #1C4532;
+            border: 1px solid #C6F6D5;
+        }
+
+        .status-error {
+            background-color: #FFF5F5;
+            color: #742A2A;
+            border: 1px solid #FED7D7;
+        }
+
+        /* === BACK TO TOP BUTTON === */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background-color: var(--color-black);
+            color: var(--color-white);
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition-fast);
+            z-index: 900;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .back-to-top:hover {
+            transform: scale(1.1);
+            background-color: #333;
+        }
+        
+        .back-to-top svg {
+            width: 24px;
+            height: 24px;
+            fill: white;
+        }
+
+        /* === FOOTER === */
+        footer {
+            text-align: center;
+            padding: 60px 20px;
+            border-top: 1px solid var(--color-medium-gray);
+            background-color: var(--color-white);
+            margin-top: 60px;
+        }
+
+        .social-icon {
+            display: inline-block;
+            width: 24px;
+            height: 24px;
+            margin-top: 16px;
+            opacity: 0.8;
+            transition: var(--transition-fast);
+        }
+        
+        .social-icon:hover {
+            opacity: 1;
+            transform: scale(1.1);
+        }
+        
+        .social-icon svg {
+            fill: var(--color-black);
+        }
+
+        /* === PRINT STYLES === */
+        @media print {
+            .btn, .form-wrapper, .back-to-top, .social-icon { display: none !important; }
+            body { background: white; color: black; min-height: auto; }
+            .card { box-shadow: none; border: 1px solid #ccc; break-inside: avoid; page-break-inside: avoid; }
+            a { text-decoration: none; color: black; }
+            a[href]:after { content: " (" attr(href) ")"; font-size: 0.8em; }
+            .hero, section { padding: 20px 0; min-height: auto; }
+            .reveal { opacity: 1 !important; transform: none !important; }
+            .hero { padding-top: 0; }
+        }
+    </style>
+</head>
+<body id="home">
+
+    <!-- HERO SECTION -->
+    <header class="hero container reveal">
+        <img src="./images/profile-photo.jpg" alt="Hemant Kumar - Professional Photo" class="profile-img" onerror="this.style.display='none'">
+        <h1>HEMANT KUMAR</h1>
+        <p class="tagline">Business Management Professional | Consulting</p>
+        <p class="bio">
+            I'm drawn to consulting opportunities where analytical rigor meets genuine empathy. My approach combines first-principles thinking with deep stakeholder understanding—because the best solutions aren't just technically sound, they're human-centered. I'm looking for teams that value someone who sees every complex problem as a chance to learn, adapt, and deliver measurable impact. Let's connect if you believe the right skills, not privilege, determine success.
+        </p>
+        <div class="contact-links">
+            <a href="mailto:hemantkumar.career1@gmail.com" class="contact-link">
+                <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" fill="currentColor"/></svg>
+                hemantkumar.career1@gmail.com
+            </a>
+            <a href="tel:+447860169156" class="contact-link">
+                <svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z" fill="currentColor"/></svg>
+                +44 7860169156
+            </a>
+            <a href="https://linkedin.com/in/hemant-kumar-network" target="_blank" rel="noopener noreferrer" class="contact-link">
+                <svg viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" fill="currentColor"/></svg>
+                LinkedIn
+            </a>
+        </div>
+    </header>
+
+    <main>
+        <!-- DOCUMENTS SECTION -->
+        <section id="documents" class="container">
+            <div class="section-header reveal" style="text-align: center;">
+                <h2>Professional Documents</h2>
+            </div>
+            
+            <div class="cards-grid">
+                <!-- Card 1: CV -->
+                <article class="card reveal delay-100">
+                    <div class="card-icon">
+                        <!-- Simple Document SVG -->
+                        <svg viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg>
+                    </div>
+                    <h3>Curriculum Vitae</h3>
+                    <p>Comprehensive professional background, skills, and experience.</p>
+                    <div class="card-actions">
+                        <a href="./documents/Hemant_Kumar_CV.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Preview</a>
+                        <a href="./documents/Hemant_Kumar_CV.pdf" download="Hemant_Kumar_CV.pdf" class="btn btn-secondary">Download PDF</a>
+                        <button class="btn btn-secondary share-btn" data-doc="CV" data-file="Hemant_Kumar_CV.pdf">Share via Email</button>
+                    </div>
+                </article>
+
+                <!-- Card 2: Cover Letter -->
+                <article class="card reveal delay-200">
+                    <div class="card-icon">
+                        <!-- Simple Envelope SVG -->
+                        <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+                    </div>
+                    <h3>Cover Letter</h3>
+                    <p>My journey, values, and why I chose consulting.</p>
+                    <div class="card-actions">
+                        <a href="./documents/Hemant_Kumar_Cover_Letter.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Preview</a>
+                        <a href="./documents/Hemant_Kumar_Cover_Letter.pdf" download="Hemant_Kumar_Cover_Letter.pdf" class="btn btn-secondary">Download PDF</a>
+                        <button class="btn btn-secondary share-btn" data-doc="Cover Letter" data-file="Hemant_Kumar_Cover_Letter.pdf">Share via Email</button>
+                    </div>
+                </article>
+
+                <!-- Card 3: Personal Statement -->
+                <article class="card reveal delay-300">
+                    <div class="card-icon">
+                        <!-- Simple Person SVG -->
+                        <svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+                    </div>
+                    <h3>Personal Statement</h3>
+                    <p>The road less traveled: my complete story and vision.</p>
+                    <div class="card-actions">
+                        <a href="./documents/Hemant_Kumar_Personal_Statement.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Preview</a>
+                        <a href="./documents/Hemant_Kumar_Personal_Statement.pdf" download="Hemant_Kumar_Personal_Statement.pdf" class="btn btn-secondary">Download PDF</a>
+                        <button class="btn btn-secondary share-btn" data-doc="Personal Statement" data-file="Hemant_Kumar_Personal_Statement.pdf">Share via Email</button>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- CONTACT SECTION -->
+        <section id="contact" class="container">
+            <div class="section-header reveal" style="text-align: center;">
+                <h2>Get In Touch</h2>
+                <p>Interested in connecting? I'd love to hear from you.</p>
+            </div>
+
+            <div class="form-wrapper reveal">
+                <!-- REPLACE 'YOUR_FORM_ID' WITH ACTUAL ID FROM FORMSPREE -->
+                <form id="contact-form" action="https://formspree.io/f/xykprlry" method="POST">
+                    <div class="form-group">
+                        <label for="name">Name</label>
+                        <input type="text" id="name" name="name" required placeholder="Jane Doe">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" required placeholder="jane@example.com">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea id="message" name="message" placeholder="Your message (optional)"></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" id="submit-btn">Send Message</button>
+                    
+                    <div id="form-status" class="form-status"></div>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- BACK TO TOP BUTTON -->
+    <button class="back-to-top" id="backToTop" aria-label="Back to top">
+        <svg viewBox="0 0 24 24"><path d="M7.41 15.41L12 10.83l4.59 4.58L18 14l-6-6-6 6z"/></svg>
+    </button>
+
+    <!-- FOOTER -->
+    <footer class="container reveal">
+        <p>&copy; <span id="current-year">2025</span> Hemant Kumar. All rights reserved.</p>
+        <p style="font-size: 15px; margin-top: 8px;">Built with purpose. Hosted on GitHub Pages.</p>
+        <a href="https://linkedin.com/in/hemant-kumar-network" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="LinkedIn Profile">
+            <svg viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+        </a>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Set current year in footer
+            document.getElementById('current-year').textContent = new Date().getFullYear();
+            
+            // Set Open Graph URL
+            const ogUrlMeta = document.querySelector('meta[property="og:url"]');
+            if (ogUrlMeta) ogUrlMeta.setAttribute('content', window.location.href);
+
+            // 1. Intersection Observer for Scroll Animations
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.15
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+            // 2. Navigation Scroll Effect
+            const backToTopBtn = document.getElementById('backToTop');
+
+            window.addEventListener('scroll', () => {
+                // Back to Top Button Visibility
+                if (window.scrollY > 300) {
+                    backToTopBtn.classList.add('visible');
+                } else {
+                    backToTopBtn.classList.remove('visible');
+                }
+            });
+
+            // 3. Back to Top Click
+            backToTopBtn.addEventListener('click', () => {
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
+
+            // 4. Dynamic Email Sharing
+            const shareBtns = document.querySelectorAll('.share-btn');
+            const currentUrl = window.location.origin + window.location.pathname;
+
+            shareBtns.forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const docType = e.target.dataset.doc;
+                    const fileName = e.target.dataset.file;
+                    
+                    let baseUrl = window.location.origin;
+                    if (window.location.pathname !== '/') {
+                        // Remove index.html or other file names from path
+                        baseUrl = baseUrl + window.location.pathname.substring(0, window.location.pathname.lastIndexOf('/') + 1);
+                    }
+                    
+                    const fileUrl = baseUrl + 'documents/' + fileName;
+                    const subject = encodeURIComponent(`Hemant Kumar - ${docType}`);
+                    const body = encodeURIComponent(`Hi,\n\nI wanted to share this document with you:\n${fileUrl}\n\nBest regards,\nHemant Kumar`);
+                    
+                    window.open(`mailto:?subject=${subject}&body=${body}`, '_blank');
+                });
+            });
+
+            // 5. Formspree Submission
+            const form = document.getElementById("contact-form");
+            const submitBtn = document.getElementById("submit-btn");
+            const statusDiv = document.getElementById("form-status");
+
+            if (form) {
+                form.addEventListener("submit", async (event) => {
+                    event.preventDefault();
+                    
+                    // Check if form ID is still placeholder
+                    if (form.action.includes("YOUR_FORM_ID")) {
+                        statusDiv.className = "form-status status-error";
+                        statusDiv.style.display = "block";
+                        statusDiv.innerHTML = "Form not configured. Please contact directly via email.";
+                        
+                        // Create mailto link as fallback
+                        const name = document.getElementById("name").value;
+                        const email = document.getElementById("email").value;
+                        const message = document.getElementById("message").value;
+                        
+                        const subject = encodeURIComponent(`Contact from Portfolio: ${name}`);
+                        const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\nMessage:\n${message || 'No message provided.'}`);
+                        
+                        setTimeout(() => {
+                            window.location.href = `mailto:hemantkumar.career1@gmail.com?subject=${subject}&body=${body}`;
+                        }, 1000);
+                        
+                        return;
+                    }
+
+                    const data = new FormData(event.target);
+                    submitBtn.disabled = true;
+                    submitBtn.innerHTML = "Sending...";
+                    statusDiv.style.display = 'none';
+
+                    try {
+                        const response = await fetch(event.target.action, {
+                            method: form.method,
+                            body: data,
+                            headers: { 'Accept': 'application/json' }
+                        });
+
+                        if (response.ok) {
+                            statusDiv.className = "form-status status-success";
+                            statusDiv.innerHTML = "Thank you! I'll get back to you soon.";
+                            statusDiv.style.display = "block";
+                            form.reset();
+                        } else {
+                            const data = await response.json();
+                            statusDiv.className = "form-status status-error";
+                            if (Object.hasOwn(data, 'errors')) {
+                                statusDiv.innerHTML = data["errors"].map(error => error["message"]).join(", ");
+                            } else {
+                                statusDiv.innerHTML = "Oops! There was a problem submitting your form";
+                            }
+                            statusDiv.style.display = "block";
+                        }
+                    } catch (error) {
+                        statusDiv.className = "form-status status-error";
+                        statusDiv.innerHTML = "Oops! There was a problem submitting your form";
+                        statusDiv.style.display = "block";
+                    } finally {
+                        submitBtn.disabled = false;
+                        submitBtn.innerHTML = "Send Message";
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>
